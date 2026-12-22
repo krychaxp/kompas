@@ -39,6 +39,8 @@ pnpm dev
 Aplikacja uruchomi się pod `http://localhost:3000` (bez żadnych zmiennych `.env`).
 Aby od razu obejrzeć ekran finałowy i Master Prompt na pełnym 48-pytaniowym profilu demo, wejdź na `/test?demo=1`.
 
+`pnpm build` generuje pliki do statycznego hostingu w katalogu `out/`.
+
 ## Kontrola jakości
 
 ```sh

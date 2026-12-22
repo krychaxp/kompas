@@ -49,13 +49,10 @@ import { ChapterTransition } from './chapter-transition';
 import { CrisisScreen } from './crisis-screen';
 import { QuestionCard } from './question-card';
 
-interface TestRunnerProps {
-  initialDemoMode?: boolean;
-}
-
 const noopSubscribe = () => () => {};
-const getIsClient = () => true;
-const getIsServer = () => false;
+const getDemoMode = () =>
+  new URLSearchParams(window.location.search).get('demo') === '1';
+const getServerDemoMode = () => null;
 
 function buildInitialState(initialDemoMode: boolean): {
   stage: StoredSessionV2['stage'];
@@ -94,14 +91,14 @@ function buildInitialState(initialDemoMode: boolean): {
   };
 }
 
-export function TestRunner({ initialDemoMode = false }: TestRunnerProps) {
-  const isClient = useSyncExternalStore(
+export function TestRunner() {
+  const initialDemoMode = useSyncExternalStore(
     noopSubscribe,
-    getIsClient,
-    getIsServer
+    getDemoMode,
+    getServerDemoMode
   );
 
-  if (!isClient) {
+  if (initialDemoMode === null) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
         <Loader2 className="text-ink-subtle h-5 w-5 animate-spin" />

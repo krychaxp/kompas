@@ -32,4 +32,4 @@ Use descriptive Conventional Commits in English, e.g. `feat(questions): add chil
 
 ## Public repository hygiene
 
-Protect `main` with pull requests and the CI quality check. Enable private vulnerability reporting, secret scanning with push protection, and Dependabot alerts.
+Protect `master` with pull requests and the CI quality check. Enable private vulnerability reporting, secret scanning with push protection, and Dependabot alerts.
