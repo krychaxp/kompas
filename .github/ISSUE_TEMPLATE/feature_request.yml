@@ -1,0 +1,9 @@
+name: Feature or question improvement
+description: Suggest a new question, prompt improvement, or feature for Kompas.
+body:
+  - type: textarea
+    attributes:
+      label: What would you like to improve?
+      description: Describe the question, scoring rule, Master Prompt change, or UX improvement and why it helps.
+    validations:
+      required: true

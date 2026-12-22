@@ -1,0 +1,15 @@
+name: Bug report
+description: Report a problem with Kompas.
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: Include the expected result and steps to reproduce (use synthetic answers, not personal reflections).
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Environment
+      description: Browser, device, and commit or live URL.
+    validations:
+      required: true
