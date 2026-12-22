@@ -4,6 +4,8 @@ import {
   Newsreader,
   Plus_Jakarta_Sans,
 } from 'next/font/google';
+import { PerformanceInsights } from '@/components/performance-insights';
+import { THEME_INIT_SCRIPT } from '@/components/theme-preference';
 import './globals.css';
 
 const newsreader = Newsreader({
@@ -48,9 +50,17 @@ export default function RootLayout({
   return (
     <html
       lang="pl"
+      suppressHydrationWarning
       className={`${newsreader.variable} ${jakarta.variable} ${jetbrains.variable}`}
     >
-      <body className="bg-paper text-ink antialiased">{children}</body>
+      <head>
+        <meta name="color-scheme" content="light dark" />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="bg-paper text-ink antialiased">
+        {children}
+        {process.env.VERCEL === '1' && <PerformanceInsights />}
+      </body>
     </html>
   );
 }

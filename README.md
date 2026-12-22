@@ -8,10 +8,12 @@ Kompas prowadzi użytkownika przez głęboki, przekrojowy audyt całego życia (
 
 ## Dlaczego Local-First + własny model AI (BYO-LLM)?
 
-1. **Zero serwera, zero kont, 100% prywatności** — odpowiedzi nigdy nie opuszczają Twojej przeglądarki. Kod jest otwarty, więc każdy może to zweryfikować.
+1. **Lokalny zapis bez konta** — Kompas przechowuje i przetwarza odpowiedzi w przeglądarce. Kod jest otwarty, więc każdy może to zweryfikować.
 2. **Pamięć Twojego własnego czatu** — Master Prompt zawiera opcję konfrontacji wyników testu z tym, co Twój ChatGPT / Claude / Gemini już o Tobie pamięta z wcześniejszych rozmów.
 3. **Konkretny, bezpośredni werdykt po imieniu** — prompt wymusza jasny list zamiast generycznego horoskopu: _„[Imię], Twoim sensem w życiu jest…”_, co robić jak najczęściej, czego unikać przede wszystkim, 2–3 ukryte sprzeczności oraz listę TO-DO na 14 dni.
 4. **Kapsuła powrotu (`.json`)** — możesz pobrać jeden plik z całą sesją i wgrać go z powrotem za kilka miesięcy na dowolnym urządzeniu bez zakładania konta.
+
+Wersja hostowana na Vercel używa [Speed Insights](https://vercel.com/docs/speed-insights/privacy-policy) do pomiaru wydajności strony. Kompas usuwa parametry i fragmenty z adresów URL przekazywanych w pomiarach. Odpowiedzi oraz wygenerowany Master Prompt są przetwarzane lokalnie.
 
 ## Struktura testu (7 rozdziałów · 48 pytań)
 

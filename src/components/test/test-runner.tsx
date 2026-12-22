@@ -20,6 +20,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { SummaryView } from '@/components/summary/summary-view';
+import { ThemeSelect } from '@/components/theme-select';
 import { parseCapsuleJson } from '@/lib/capsule';
 import { DEMO_ANSWERS, TEST_QUESTIONS } from '@/lib/questions';
 import { detectCrisisSignals } from '@/lib/safety';
@@ -322,6 +323,9 @@ function TestRunnerClient({ initialDemoMode }: { initialDemoMode: boolean }) {
   if (stage === 'crisis') {
     return (
       <main className="mx-auto max-w-4xl px-5 py-10 sm:px-8">
+        <div className="no-print mb-4 flex justify-end">
+          <ThemeSelect />
+        </div>
         <CrisisScreen onReset={handleReset} />
       </main>
     );
@@ -342,6 +346,7 @@ function TestRunnerClient({ initialDemoMode }: { initialDemoMode: boolean }) {
           </Link>
 
           <div className="flex flex-wrap items-center gap-2">
+            <ThemeSelect />
             {stage !== 'summary' && allRequiredDone ? (
               <button
                 type="button"

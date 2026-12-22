@@ -54,7 +54,7 @@ export function RadarChart({ fuelScores, declaredScores }: RadarChartProps) {
               key={level}
               points={pts}
               fill="none"
-              stroke="#E5DFD3"
+              className="stroke-line"
               strokeWidth="1"
             />
           );
@@ -78,7 +78,7 @@ export function RadarChart({ fuelScores, declaredScores }: RadarChartProps) {
                 y1={CENTER}
                 x2={endX.toFixed(1)}
                 y2={endY.toFixed(1)}
-                stroke="#E5DFD3"
+                className="stroke-line"
                 strokeWidth="1"
               />
               <text
@@ -95,16 +95,14 @@ export function RadarChart({ fuelScores, declaredScores }: RadarChartProps) {
 
         <polygon
           points={declaredPoints}
-          fill="rgba(42, 92, 77, 0.08)"
-          stroke="#2A5C4D"
+          className="fill-sage/8 stroke-sage"
           strokeWidth="1.8"
           strokeDasharray="4 3"
         />
 
         <polygon
           points={fuelPoints}
-          fill="rgba(168, 75, 23, 0.22)"
-          stroke="#A84B17"
+          className="fill-accent/22 stroke-accent"
           strokeWidth="2.2"
         />
 
@@ -117,7 +115,7 @@ export function RadarChart({ fuelScores, declaredScores }: RadarChartProps) {
               cx={x.toFixed(1)}
               cy={y.toFixed(1)}
               r="3.2"
-              fill="#A84B17"
+              className="fill-accent"
             />
           );
         })}

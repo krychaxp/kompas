@@ -1,5 +1,6 @@
 import { Compass, HardDrive, ShieldCheck, Sparkles } from 'lucide-react';
 import { LandingActions } from '@/components/landing-actions';
+import { ThemeSelect } from '@/components/theme-select';
 import { CHAPTERS } from '@/lib/types';
 
 const QUESTION_FORMAT_BADGES = [
@@ -23,7 +24,7 @@ export default function HomePage() {
             Kompas
           </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="border-line bg-surface text-ink-muted inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px]">
             <span className="bg-sage h-1.5 w-1.5 rounded-full" />
             100% Local-First · Zero kont
@@ -36,6 +37,7 @@ export default function HomePage() {
           >
             GitHub · MIT
           </a>
+          <ThemeSelect />
         </div>
       </header>
 
@@ -133,8 +135,9 @@ export default function HomePage() {
             <strong className="text-ink font-medium">
               Open Source i prywatność.
             </strong>{' '}
-            Nic nie trafia na żaden serwer. Narzędzie do autorefleksji (nie
-            terapia), kod otwarty na licencji MIT.
+            Kompas zapisuje odpowiedzi lokalnie. Vercel Speed Insights mierzy
+            wydajność strony. Narzędzie do autorefleksji (nie terapia), kod
+            otwarty na licencji MIT.
           </p>
         </div>
       </footer>

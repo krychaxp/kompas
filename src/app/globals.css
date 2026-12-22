@@ -1,6 +1,18 @@
 @import 'tailwindcss';
 
-@theme inline {
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
+@theme {
   --color-paper: #faf8f4;
   --color-paper-soft: #f3efe6;
   --color-surface: #ffffff;
@@ -15,7 +27,9 @@
   --color-sage-soft: #e7f0ec;
   --color-danger: #9f2d2d;
   --color-danger-soft: #f9eaea;
+}
 
+@theme inline {
   --font-serif: var(--font-newsreader), Georgia, 'Times New Roman', serif;
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
@@ -23,11 +37,31 @@
 
 @layer base {
   html {
+    color-scheme: light;
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    @media screen {
+      @variant dark {
+        color-scheme: dark;
+        --color-paper: #1a1815;
+        --color-paper-soft: #22201b;
+        --color-surface: #26231e;
+        --color-ink: #f3eadc;
+        --color-ink-muted: #c8bdae;
+        --color-ink-subtle: #aa9d8b;
+        --color-line: #443d34;
+        --color-line-strong: #76695a;
+        --color-accent: #f2ad7c;
+        --color-accent-soft: #3c2b21;
+        --color-sage: #9dc9b3;
+        --color-sage-soft: #25362e;
+        --color-danger: #f0a29b;
+        --color-danger-soft: #3d2828;
+      }
+    }
   }
 
   body {
